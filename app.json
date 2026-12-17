@@ -1,23 +1,36 @@
 {
   "expo": {
-    "name": "dietApp-V2",
+    "name": "myWay",
     "slug": "dietApp-V2",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "dietappv2",
+    "scheme": "myway",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "kevinSbarski.myWayV2",
+      "appleTeamId": "V3U6UX949Q",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true,
+        "NSCameraUsageDescription": "myWay uses the camera to photograph a meal or a gym machine display so AI can read the calories.",
+        "NSPhotoLibraryUsageDescription": "myWay reads a photo you pick — a meal or a machine display — so AI can read the calories.",
+        "NSMotionUsageDescription": "myWay counts your steps during workouts and through the day."
+      }
     },
     "android": {
+      "package": "com.kevinsbarski.myway",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACTIVITY_RECOGNITION"
+      ]
     },
     "web": {
       "output": "static",
@@ -28,9 +41,46 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#F4F5F7",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 76,
+          "dark": {
+            "backgroundColor": "#0B1020"
+          }
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "myWay reads your weight, height, date of birth and sex to calculate your calorie goal, and your steps, active calories and workouts to see what you burn. Nothing is written to Health.",
+          "NSHealthUpdateUsageDescription": false,
+          "background": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "myWay maps your route during a walk, run or ride.",
+          "locationAlwaysAndWhenInUsePermission": "myWay keeps mapping your workout while your phone is locked.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "myWay reads a photo you pick — a meal or a machine display — so AI can read the calories.",
+          "cameraPermission": "myWay uses the camera to photograph a meal or a gym machine display so AI can read the calories.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "myWay counts your steps during workouts and through the day."
         }
       ]
     ],
